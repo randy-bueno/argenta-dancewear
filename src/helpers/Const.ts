@@ -1,88 +1,42 @@
-/* ============================================================
-   TYPES
-============================================================ */
-
-type MenuColumn = {
-  title: string;
-  items: string[];
-};
-
-type MegaMenuItem = {
-  label: string;
-  columns: MenuColumn[];
-};
-
-/* ============================================================
-   DATA
-============================================================ */
-
-export const menuItems: MegaMenuItem[] = [
+export const menuItems = [
   {
-    label: "Products",
-    columns: [
-      {
-        title: "PRODUCTS",
-        items: ["Motion", "Motion Studio", "Motion+", "Motion One"],
-      },
-      {
-        title: "FEATURES",
-        items: ["Animation", "Gestures", "Scroll", "Layout"],
-      },
-      {
-        title: "EXPLORE",
-        items: ["Examples", "Templates", "Showcase", "Docs"],
-      },
-    ],
+    label: "Home",
+    key: "home",
   },
   {
-    label: "Solutions",
-    columns: [
-      {
-        title: "SOLUTIONS",
-        items: ["Designers", "Developers", "Startups", "Enterprise"],
-      },
-      {
-        title: "WORKFLOWS",
-        items: ["Prototyping", "Interaction", "Web apps", "Marketing"],
-      },
-      {
-        title: "DISCOVER",
-        items: ["Customers", "Resources", "Partners", "Stories"],
-      },
-    ],
+    label: "Store",
+    key: "store",
   },
   {
-    label: "Developers",
-    columns: [
-      {
-        title: "DEVELOPERS",
-        items: ["Documentation", "React", "JavaScript", "TypeScript"],
-      },
-      {
-        title: "BUILD",
-        items: ["Animate", "Layout", "Gestures", "Scroll"],
-      },
-      {
-        title: "COMMUNITY",
-        items: ["GitHub", "Discord", "Examples", "Changelog"],
-      },
-    ],
+    label: "New In",
+    key: "new-in",
   },
   {
-    label: "Company",
-    columns: [
-      {
-        title: "COMPANY",
-        items: ["About", "Careers", "Contact", "Press"],
-      },
-      {
-        title: "LEARN",
-        items: ["Blog", "News", "Guides", "Updates"],
-      },
-      {
-        title: "MORE",
-        items: ["Privacy", "Terms", "Security", "Brand"],
-      },
-    ],
+    label: "Women",
+    key: "women",
+  },
+  {
+    label: "Men",
+    key: "men",
+  },
+  {
+    label: "Kids",
+    key: "kids",
+  },
+  {
+    label: "Accessories",
+    key: "accessories",
+  },
+  {
+    label: "Catalog",
+    key: "catalog",
+  },
+  {
+    label: "Sale",
+    key: "sale",
+  },
+  {
+    label: "Contact",
+    key: "contact",
   },
 ];
