@@ -1,10 +1,10 @@
-import { AppBar, Box, Link, Toolbar, Typography } from "@mui/material";
+import { AppBar, Box, Link, Toolbar } from "@mui/material";
 import { useGetHeaderMenu } from "../../hooks/useHeaderMenu";
 import { menuItems } from "../../helpers/Const";
 import { Link as RouterLink } from "react-router-dom";
 
 export const Home = () => {
-  const { data, isLoading } = useGetHeaderMenu({
+  const { data } = useGetHeaderMenu({
     handles: [
       "women-shoes",
       "women-dancewear",
