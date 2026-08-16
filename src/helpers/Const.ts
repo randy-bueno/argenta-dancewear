@@ -8,8 +8,8 @@ export const menuItems = [
     key: "store",
   },
   {
-    label: "New In",
-    key: "new-in",
+    label: "New",
+    key: "new",
   },
   {
     label: "Women",
@@ -21,7 +21,7 @@ export const menuItems = [
   },
   {
     label: "Kids",
-    key: "kids",
+    key: "children",
   },
   {
     label: "Accessories",

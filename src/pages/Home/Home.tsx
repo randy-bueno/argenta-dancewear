@@ -100,6 +100,11 @@ export const Home = () => {
       "men-dancewear",
       "men-tights",
       "men-collections",
+      "children-shoes",
+      "children-dancewear",
+      "children-tights",
+      "children-collections",
+      "accessories"
     ],
     country: "US",
     language: "EN",
@@ -143,7 +148,7 @@ export const Home = () => {
             onMouseLeave={closeMenu}
             sx={{
               position: "relative",
-              width: "min(850px, calc(100vw - 48px))",
+              width: "min(900px, calc(100vw - 48px))",
             }}
           >
             <Box
@@ -175,12 +180,10 @@ export const Home = () => {
                         display: "flex",
                         alignItems: "center",
                         height: 35,
-                        textTransform: "uppercase",
                         textDecoration: "none",
+                        textTransform: "uppercase",
                         color: "black",
                         fontSize: 13,
-                        fontWeight: 500,
-                        // letterSpacing: "0.04em",
                         opacity: activeIndex && !active ? 0.5 : 1,
                         transition: "opacity 180ms ease",
                       }}
