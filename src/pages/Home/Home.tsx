@@ -2,6 +2,92 @@ import { AppBar, Box, Link, Toolbar } from "@mui/material";
 import { useGetHeaderMenu } from "../../hooks/useHeaderMenu";
 import { menuItems } from "../../helpers/Const";
 import { Link as RouterLink } from "react-router-dom";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useCallback, useState } from "react";
+
+const MotionBox = motion.create(Box);
+
+const dropdownSpring = {
+  type: "spring" as const,
+  stiffnnes: 420,
+  dumping: 38,
+  mass: 0.82,
+};
+
+const pageVariants: Variants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 34 : -34,
+    opacity: 0,
+    filter: "blur(2px)",
+  }),
+
+  center: {
+    x: 0,
+    opacity: 1,
+    filter: "blur(0px)",
+    transition: {
+      x: {
+        type: "spring",
+        stiffness: 420,
+        damping: 37,
+        mass: 0.76,
+      },
+      opacity: {
+        duration: 0.16,
+        ease: "easeOut",
+      },
+      filter: {
+        duration: 0.14,
+      },
+    },
+  },
+
+  exit: (direction: number) => ({
+    x: direction > 0 ? -34 : 34,
+    opacity: 0,
+    filter: "blur(2px)",
+    transition: {
+      x: {
+        type: "spring",
+        stiffness: 500,
+        damping: 42,
+        mass: 0.7,
+      },
+      opacity: {
+        duration: 0.12,
+        ease: "easeIn",
+      },
+      filter: {
+        duration: 0.1,
+      },
+    },
+  }),
+};
+
+const columnsContainer: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.055,
+      staggerChildren: 0.045,
+    },
+  },
+};
+
+const columnVariants: Variants = {
+  hidden: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? 10 : -10,
+  }),
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.26,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export const Home = () => {
   const { data } = useGetHeaderMenu({
@@ -10,55 +96,280 @@ export const Home = () => {
       "women-dancewear",
       "women-tights",
       "women-collections",
+      "men-shoes",
+      "men-dancewear",
+      "men-tights",
+      "men-collections",
     ],
     country: "US",
     language: "EN",
   });
 
-  const itemsWomen = data?.filter((item) =>
-    menuItems.some((d) => d.key === item.handle.split("-")[0]),
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState(1);
+
+  const activeMenu = activeIndex !== null ? menuItems[activeIndex] : null;
+
+  const activeItems =
+    activeMenu && data
+      ? data.filter((item) => item.handle.split("-")[0] === activeMenu.key)
+      : [];
+
+  const openMenu = useCallback(
+    (nextIndex: number) => {
+      if (activeIndex === null) {
+        setDirection(1);
+        setActiveIndex(nextIndex);
+        return;
+      }
+
+      if (nextIndex === activeIndex) return;
+
+      setDirection(nextIndex > activeIndex ? 1 : -1);
+      setActiveIndex(nextIndex);
+    },
+    [activeIndex],
   );
+
+  const closeMenu = useCallback(() => {
+    setActiveIndex(null);
+  }, []);
 
   return (
     <>
       <AppBar elevation={0} sx={{ backgroundColor: "transparent" }}>
         <Toolbar sx={{ display: "flex", justifyContent: "center" }}>
           <Box
-            component="ul"
-            sx={{ display: "flex", gap: 5, listStyle: "none", padding: 0 }}
+            onMouseLeave={closeMenu}
+            sx={{
+              position: "relative",
+              width: "min(850px, calc(100vw - 48px))",
+            }}
           >
-            {menuItems.map((m) => (
-              <Box component="li" key={m.key}>
-                <Link component={RouterLink} to={`${m.key}`} sx={{ color: "black", textTransform: "uppercase", fontSize: 15, fontWeight: 500, textDecoration: "none" }}>
-                  {m.label}
-                </Link>
-              </Box>
-            ))}
+            <Box
+              component="ul"
+              sx={{
+                position: "relative",
+                zIndex: 20,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 5,
+                listStyle: "none",
+                p: 0,
+                m: 0,
+                height: 64,
+              }}
+            >
+              {menuItems.map((item, index) => {
+                const active = index === activeIndex;
+                return (
+                  <Box component="li" key={item.key}>
+                    <Link
+                      component={RouterLink}
+                      to={`${item.key}`}
+                      onMouseEnter={() => openMenu(index)}
+                      onFocus={() => openMenu(index)}
+                      sx={{
+                        position: "relative",
+                        display: "flex",
+                        alignItems: "center",
+                        height: 35,
+                        textTransform: "uppercase",
+                        textDecoration: "none",
+                        color: "black",
+                        fontSize: 13,
+                        fontWeight: 500,
+                        // letterSpacing: "0.04em",
+                        opacity: activeIndex && !active ? 0.5 : 1,
+                        transition: "opacity 180ms ease",
+                      }}
+                    >
+                      {item.label}
+                      {active && (
+                        <MotionBox
+                          layoutId="menu-inidicador"
+                          sx={{
+                            position: "absolute",
+                            height: "2px",
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            bgcolor: "black",
+                            borderRadius: "100vmax",
+                          }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 500,
+                            damping: 35,
+                          }}
+                        />
+                      )}
+                    </Link>
+                  </Box>
+                );
+              })}
+            </Box>
+
+            <AnimatePresence mode="sync">
+              {activeMenu && activeIndex !== null && activeItems.length > 0 && (
+                <MotionBox
+                  initial={{
+                    opacity: 0,
+                    height: 0,
+                    scale: 0.985,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    height: 400,
+                    scale: 1,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    height: 0,
+                    scale: 0.985,
+                  }}
+                  transition={{
+                    height: dropdownSpring,
+                    scale: {
+                      type: "spring",
+                      stiffness: 450,
+                      damping: 38,
+                      mass: 0.8,
+                    },
+                    opacity: { duration: 0.14 },
+                  }}
+                  sx={{
+                    position: "absolute",
+                    top: 64,
+                    left: 0,
+                    right: 0,
+                    zIndex: 10,
+                    overflow: "visible",
+                    transformOrigin: "top center",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      inset: 0,
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        position: "relative",
+                        width: "100%",
+                        height: 400,
+                        overflow: "hidden",
+                        borderRadius: 5,
+                        background: "rgba(255, 255, 255, 0.8)",
+                        boxShadow: "0px 0px 0px 1px #eeeeee",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          inset: 0,
+                          overflow: "hidden",
+                        }}
+                      >
+                        <AnimatePresence
+                          initial={false}
+                          custom={direction}
+                          mode="popLayout"
+                        >
+                          <MotionBox
+                            key={activeIndex}
+                            custom={direction}
+                            variants={pageVariants}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            sx={{
+                              position: "absolute",
+                              inset: 0,
+                            }}
+                          >
+                            <MotionBox
+                              custom={direction}
+                              variants={columnsContainer}
+                              initial="hidden"
+                              animate="visible"
+                              sx={{
+                                width: "100%",
+                                height: "100%",
+                                display: "grid",
+                                gridTemplateColumns: `repeat(${Math.min(activeItems.length, 4)}, minmax(0, 1fr))`,
+                                columnGap: 10,
+                                padding: "35px 40px 36px 40px",
+                              }}
+                            >
+                              {activeItems.map((group) => {
+                                const titleItem = group.items[0];
+                                if (!titleItem) return null;
+                                return (
+                                  <MotionBox
+                                    key={group.id}
+                                    custom={direction}
+                                    variants={columnVariants}
+                                    sx={{ minWidth: 0 }}
+                                  >
+                                    <Link
+                                      component={RouterLink}
+                                      to={`/collections/${titleItem.resource?.handle ?? "#"}`}
+                                      sx={{
+                                        display: "inline-block",
+                                        mb: 5,
+                                        color: "black",
+                                        textTransform: "uppercase",
+                                        textDecoration: "none",
+                                        fontSize: 14,
+                                        fontWeight: 500,
+                                      }}
+                                    >
+                                      {titleItem.title}
+                                    </Link>
+
+                                    <Box
+                                      sx={{
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        gap: 3,
+                                      }}
+                                    >
+                                      {group.items
+                                        .slice(1)
+                                        .map((item) => (
+                                          <Link
+                                            component={RouterLink}
+                                            to={`/collections/${item.resource?.handle ?? "#"}`}
+                                            sx={{
+                                              color: "#252525",
+                                              fontSize: 14,
+                                              fontWeight: 400,
+                                              lineHeight: 1.2,
+                                              textDecoration: "none",
+                                            }}
+                                          >
+                                            {item.title}
+                                          </Link>
+                                        ))}
+                                    </Box>
+                                  </MotionBox>
+                                );
+                              })}
+                            </MotionBox>
+                          </MotionBox>
+                        </AnimatePresence>
+                      </Box>
+                    </Box>
+                  </Box>
+                </MotionBox>
+              )}
+            </AnimatePresence>
           </Box>
         </Toolbar>
       </AppBar>
-
-      <Box sx={{ display: "flex", gap: 10, marginTop: 40 }}>
-        {itemsWomen?.map((w) => (
-          <Box
-            key={w.id}
-            sx={{ display: "flex", flexDirection: "column", gap: 4 }}
-          >
-            <Link sx={{color: "red"}} component={RouterLink} to={`/${w.items[0].resource?.handle}`}>{w.items[0].title}</Link>
-            {w.items.slice(1).map((i) => (
-              <Box key={i.id}>
-                <Link
-                  component={RouterLink}
-                  to={i.resource?.handle ?? ""}
-                  sx={{ color: "black", textDecoration: "none" }}
-                >
-                  {i.title}
-                </Link>
-              </Box>
-            ))}
-          </Box>
-        ))}
-      </Box>
     </>
   );
 };
