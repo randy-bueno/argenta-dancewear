@@ -35,8 +35,5 @@ export const menuItems = [
     label: "Sale",
     key: "sale",
   },
-  {
-    label: "Contact",
-    key: "contact",
-  },
+
 ];

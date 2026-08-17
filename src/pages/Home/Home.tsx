@@ -4,6 +4,7 @@ import { menuItems } from "../../helpers/Const";
 import { Link as RouterLink } from "react-router-dom";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import { useCallback, useState } from "react";
+import { Logo, Search } from "../../icons";
 
 const MotionBox = motion.create(Box);
 
@@ -142,13 +143,20 @@ export const Home = () => {
 
   return (
     <>
-      <AppBar elevation={0} sx={{ backgroundColor: "transparent" }}>
-        <Toolbar sx={{ display: "flex", justifyContent: "center" }}>
+      <AppBar elevation={0} sx={{ display: "flex", alignItems: "center", paddingInline: 3, justifyContent:"center", backgroundColor: "transparent", }}>
+        <Toolbar sx={{ display: "flex", justifyContent: "space-between", gap: 5,  maxWidth: 1100, width: "100%", }}>
+          
+          <Box sx={{width: 120}}>
+            <Logo sx={{width: 55, height: 55}}/>
+          </Box>
+          
           <Box
             onMouseLeave={closeMenu}
             sx={{
               position: "relative",
-              width: "min(900px, calc(100vw - 48px))",
+              display: "flex",
+              justifyContent: "center",
+              width: "100%",
             }}
           >
             <Box
@@ -157,9 +165,11 @@ export const Home = () => {
                 position: "relative",
                 zIndex: 20,
                 display: "flex",
-                justifyContent: "center",
+                justifyContent: "space-between",
                 alignItems: "center",
-                gap: 5,
+                gap: 3,
+                maxWidth: 700,
+                width: "100%",
                 listStyle: "none",
                 p: 0,
                 m: 0,
@@ -181,9 +191,9 @@ export const Home = () => {
                         alignItems: "center",
                         height: 35,
                         textDecoration: "none",
-                        textTransform: "uppercase",
                         color: "black",
                         fontSize: 13,
+                        textTransform: "uppercase",
                         opacity: activeIndex && !active ? 0.5 : 1,
                         transition: "opacity 180ms ease",
                       }}
@@ -370,6 +380,12 @@ export const Home = () => {
                 </MotionBox>
               )}
             </AnimatePresence>
+          </Box>
+
+          <Box sx={{display: "flex", gap: 2, alignItems: "center", justifyContent: "flex-end", width: 120, height: 50,}}>
+           <Search />
+           <Search />
+           <Search />
           </Box>
         </Toolbar>
       </AppBar>
