@@ -167,13 +167,17 @@ export const Home = () => {
             sx={{
               display: "flex",
               alignItems: "center",
+              justifyContent:"space-between",
               width: 1100,
               height: 30,
               marginInline: 3,
             }}
           >
             <Typography color="success" variant="caption">
-              Randy Bueno
+              Randy 
+            </Typography>
+               <Typography color="success" variant="caption">
+               Bueno
             </Typography>
           </Box>
         </Box>
