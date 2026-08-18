@@ -119,7 +119,8 @@ export const Home = () => {
     country: "US",
     language: "EN",
   });
-
+ 
+  const [openMenuMobile, setOpenMenuMobile] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
   const activeMenu = activeIndex !== null ? menuItems[activeIndex] : null;
@@ -147,6 +148,8 @@ export const Home = () => {
     setActiveIndex(null);
   }, []);
 
+  const maxWidth = 1100;
+
   return (
     <React.Fragment>
       <Box
@@ -154,7 +157,7 @@ export const Home = () => {
           width: "100%",
           display: "flex",
           position: "relative",
-          height: 30,
+          height: 35,
           zIndex: 999,
           justifyContent: "center",
           backgroundColor: theme.palette.secondary.main,
@@ -164,9 +167,10 @@ export const Home = () => {
           sx={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "space-between",
             gap: 1,
-            width: 1180,
+            maxWidth: maxWidth,
+            width: "100%",
             marginInline: 3,
           }}
         >
@@ -179,7 +183,8 @@ export const Home = () => {
         </Box>
       </Box>
       {/* MOBILE MENU */}
-       <Box component="nav"
+      <Box
+        component="nav"
         sx={{
           display: { xs: "flex", md: "none" },
           position: "sticky",
@@ -205,11 +210,6 @@ export const Home = () => {
               justifyContent: "space-between",
             }}
           >
-            <Box sx={{ width: 110 }}>
-              <IconButton size="small">
-                <Bars />
-              </IconButton>
-            </Box>
             <Link component={RouterLink} to="/">
               <Logo sx={{ width: 40, height: 40 }} />
             </Link>
@@ -224,13 +224,33 @@ export const Home = () => {
               <IconButton size="small">
                 <Bag />
               </IconButton>
+              <IconButton size="small" onClick={() => setOpenMenuMobile(true)}>
+                <Bars />
+              </IconButton>
             </Box>
           </Box>
         </Toolbar>
       </Box>
 
+      <AnimatePresence mode="sync">
+
+        {openMenuMobile && (
+          <MotionBox 
+           initial={{opacity: 0}}
+           animate={{opacity: 1}}
+           exit={{opacity: 0}}
+
+           sx={{width: "100%", height: 400, backgroundColor: "red"}}
+           >
+            
+          </MotionBox>
+        )}
+
+      </AnimatePresence>
+
       {/* DESKTOP MENU  */}
-      <Box component="nav"
+      <Box
+        component="nav"
         onMouseLeave={closeMenu}
         sx={{
           position: "sticky",
@@ -254,7 +274,7 @@ export const Home = () => {
             sx={{
               display: "flex",
               justifyContent: "space-between",
-              maxWidth: 1200,
+              maxWidth: maxWidth,
               width: "100%",
             }}
           >
@@ -363,7 +383,7 @@ export const Home = () => {
           {activeMenu && activeIndex !== null && activeItems.length > 0 && (
             <MotionBox
               initial={{ opacity: 1, height: 0 }}
-              animate={{ opacity: 1, height: 300 }}
+              animate={{ opacity: 1, height: 500 }}
               exit={{ opacity: 0, height: 0 }}
               transition={{
                 height: {
@@ -393,10 +413,11 @@ export const Home = () => {
                   sx={{
                     position: "relative",
                     width: "100%",
-                    height: 300,
+                    height: 500,
                     overflow: "hidden",
                     backgroundColor: "rgba(255, 255, 255, 0.9)",
                     backdropFilter: "saturate(100%) blur(5px)",
+                    boxShadow: `inset 0 1px 0 0 ${theme.palette.customColor?.dark}`,
                   }}
                 >
                   <Box
@@ -423,6 +444,7 @@ export const Home = () => {
                           justifyContent: "center",
                           position: "absolute",
                           inset: 0,
+                          paddingBlock: 4,
                         }}
                       >
                         <MotionBox
@@ -433,10 +455,9 @@ export const Home = () => {
                           sx={{
                             width: "100%",
                             height: "100%",
-                            maxWidth: 650,
+                            maxWidth: maxWidth,
                             display: "flex",
-                            justifyContent: "space-between",
-                            padding: 3,
+                            justifyContent: "center",
                           }}
                         >
                           {activeItems.map((group) => {
@@ -447,54 +468,129 @@ export const Home = () => {
                                 key={group.id}
                                 custom={direction}
                                 variants={columnVariants}
-                                sx={{ minWidth: 0 }}
+                                sx={{
+                                  minWidth: 0,
+                                  flex: 1,
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                }}
                               >
-                                <Link
-                                  component={RouterLink}
-                                  to={`/collections/${titleItem.resource?.handle ?? "#"}`}
-                                  sx={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: 1,
-                                    mb: 4,
-                                    color: "black",
-                                    textTransform: "uppercase",
-                                    textDecoration: "none",
-                                    fontSize: 13,
-                                    fontWeight: 600,
-                                  }}
-                                >
-                                  {titleItem.title}
-                                  <ArrowRight sx={{ width: 13, height: 13 }} />
-                                </Link>
+                                <Box>
+                                  <Link
+                                    component={RouterLink}
+                                    to={`/collections/${titleItem.resource?.handle ?? "#"}`}
+                                    sx={{
+                                      display: "flex",
+                                      alignItems: "center",
+                                      gap: 1,
+                                      mb: 4,
+                                      color: "black",
+                                      textTransform: "uppercase",
+                                      textDecoration: "none",
+                                      fontSize: 13,
+                                      fontWeight: 600,
+                                    }}
+                                  >
+                                    {titleItem.title}
+                                    <ArrowRight
+                                      sx={{ width: 13, height: 13 }}
+                                    />
+                                  </Link>
 
-                                <Box
-                                  sx={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    gap: 3,
-                                  }}
-                                >
-                                  {group.items.slice(1).map((item) => (
-                                    <Link
-                                      key={item.id}
-                                      component={RouterLink}
-                                      to={`/collections/${item.resource?.handle ?? "#"}`}
-                                      sx={{
-                                        color: "#252525",
-                                        fontSize: 14,
-                                        fontWeight: 400,
-                                        lineHeight: 1.2,
-                                        textDecoration: "none",
-                                      }}
-                                    >
-                                      {item.title}
-                                    </Link>
-                                  ))}
+                                  <Box
+                                    sx={{
+                                      display: "flex",
+                                      flexDirection: "column",
+                                      gap: 3,
+                                    }}
+                                  >
+                                    {group.items.slice(1).map((item) => (
+                                      <Link
+                                        key={item.id}
+                                        component={RouterLink}
+                                        to={`/collections/${item.resource?.handle ?? "#"}`}
+                                        sx={{
+                                          color: "#252525",
+                                          fontSize: 14,
+                                          fontWeight: 400,
+                                          lineHeight: 1.2,
+                                          textDecoration: "none",
+                                        }}
+                                      >
+                                        {item.title}
+                                      </Link>
+                                    ))}
+                                  </Box>
                                 </Box>
                               </MotionBox>
                             );
                           })}
+
+                          <MotionBox
+                            sx={{
+                              display: activeMenu.image?.img ? "flex" : "none",
+                              position: "relative",
+                            }}
+                          >
+                            <img
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                borderRadius: 15,
+                              }}
+                              loading="lazy"
+                              src={activeMenu.image?.img}
+                              alt="dd"
+                            />
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "flex-start",
+                                gap: 2,
+                                position: "absolute",
+                                bottom: 20,
+                                left: 20,
+                              }}
+                            >
+                              <Box>
+                                <Typography
+                                  sx={{
+                                    color: theme.palette.common.white,
+                                    fontSize: 20,
+                                  }}
+                                >
+                                  {activeMenu.image?.title}
+                                </Typography>
+                                <Typography
+                                  sx={{
+                                    color: theme.palette.customColor?.dark,
+                                    fontSize: 12,
+                                    fontWeight: 300,
+                                    maxWidth: 200,
+                                  }}
+                                >
+                                  {activeMenu.image?.description}
+                                </Typography>
+                              </Box>
+                              <Link
+                                component={RouterLink}
+                                variant="button"
+                                to=""
+                                sx={{
+                                  fontSize: 12,
+                                  padding: "8px 10px",
+                                  fontWeight: 400,
+                                  textDecoration: "none",
+                                  boxShadow: `0px 0px 0px 1px ${theme.palette.common.white}`,
+                                  borderRadius: 1,
+                                  color: theme.palette.common.white,
+                                }}
+                              >
+                                {activeMenu.image?.label}
+                              </Link>
+                            </Box>
+                          </MotionBox>
                         </MotionBox>
                       </MotionBox>
                     </AnimatePresence>
@@ -505,65 +601,6 @@ export const Home = () => {
           )}
         </AnimatePresence>
       </Box>
-
-      <Typography variant="h3" color="warning">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae
-        eligendi doloribus molestias voluptate corporis quisquam est fugit?
-        Atque exercitationem inventore nemo architecto repellat magni cum id sed
-        cumque, provident sit quia accusamus labore error voluptate quis
-        voluptates mollitia blanditiis iste ducimus alias culpa ab non
-        voluptatem. Labore deleniti ex quasi illum possimus quisquam quas
-        tempore aperiam, optio accusantium, assumenda consectetur suscipit ea
-        incidunt? Aperiam, error recusandae. Molestiae doloribus deserunt
-        sapiente asperiores magni nulla architecto ipsa a nobis. Neque aliquam
-        tempore dignissimos libero, ex assumenda ipsam quae architecto corporis,
-        commodi pariatur quos totam blanditiis nostrum vitae quidem deserunt
-        tenetur placeat? Quod eaque et, beatae quos necessitatibus porro
-        dolorem, excepturi qui odio nostrum cupiditate omnis libero nam delectus
-        deserunt! Error quas possimus magnam cum nemo hic modi debitis,
-        doloribus delectus sequi consequuntur eum fuga corrupti pariatur
-        eligendi ut assumenda, excepturi dolore necessitatibus blanditiis nam
-        voluptas reprehenderit! Neque dignissimos, harum quia laboriosam
-        corporis accusamus illum asperiores fuga, modi rem inventore tempore
-        explicabo sequi, est esse. Ut qui excepturi ducimus explicabo distinctio
-        iusto obcaecati ad iure totam fugit quibusdam sint, rerum deserunt
-        voluptas nulla tenetur, recusandae asperiores nemo temporibus! Laborum
-        porro, repellendus omnis eum unde aliquam modi! Aliquid, error quia
-        excepturi distinctio praesentium quod temporibus. Sint at quia labore
-        quibusdam architecto. Vel dicta repellat accusantium, pariatur minus
-        delectus nam sint totam a quis dolores? Adipisci autem modi consequatur
-        alias error, amet in sit, rem, recusandae illum ex magni est! Quaerat
-        deserunt veritatis laborum accusamus debitis eos aspernatur impedit
-        possimus alias necessitatibus? Amet nobis tempora veritatis error magni
-        soluta consequuntur aspernatur, nesciunt repellendus nam nisi dolores
-        iure sequi dolorem voluptatem excepturi? Obcaecati assumenda tenetur et
-        impedit vitae suscipit expedita ipsa deleniti reiciendis aliquid dolor
-        nisi totam ipsam, quasi fuga, consequuntur iusto, aspernatur labore
-        reprehenderit. Obcaecati distinctio illo dolor fuga repellendus
-        perspiciatis voluptates. Dignissimos tempore incidunt iste! Vitae
-        praesentium aliquid minima consequatur sit ad quia non voluptatibus
-        deserunt officia vero quo quas eos earum impedit dicta, fugit doloribus
-        quibusdam minus sapiente magnam est ea atque! Veritatis voluptatem harum
-        laboriosam quidem aut? Sit ducimus ipsa odio, itaque laudantium neque
-        dignissimos quisquam sed, deleniti esse, reiciendis quas doloribus vero
-        animi molestias veritatis minima qui debitis eveniet ullam voluptate
-        expedita! Modi sit id amet. Quas asperiores quisquam esse hic aut
-        itaque, at adipisci voluptate quia alias voluptas, explicabo sequi
-        provident quidem aspernatur facere. Nisi, id at. Facere, dolorem quia
-        dicta labore ducimus assumenda molestias eligendi laudantium sed et quis
-        aperiam suscipit ea, cumque temporibus exercitationem aliquam eaque
-        dolor asperiores recusandae rem quibusdam odio nam. Sint nihil deserunt
-        iure esse facere quis assumenda commodi necessitatibus alias maxime?
-        Minus, laboriosam sint. Accusantium, at eveniet consequuntur quia illum
-        minus pariatur nemo. Placeat adipisci aut quibusdam deleniti magni!
-        Laborum dolorum dolor doloremque dolore itaque aspernatur commodi minus
-        delectus totam quos, voluptates voluptate provident eius veniam magnam
-        eveniet temporibus sed numquam. Error maxime officia amet minus soluta
-        assumenda officiis cumque, explicabo dicta ipsam reprehenderit adipisci
-        libero, ut dolore accusantium laborum perspiciatis beatae deserunt
-        maiores est voluptas ab. Necessitatibus at ut unde qui repellat
-        voluptate.
-      </Typography>
     </React.Fragment>
   );
 };
