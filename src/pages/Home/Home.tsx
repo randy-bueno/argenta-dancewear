@@ -1,5 +1,7 @@
 import {
   Box,
+  ButtonBase,
+  GlobalStyles,
   IconButton,
   Link,
   Toolbar,
@@ -20,6 +22,8 @@ import {
   Search,
   User,
 } from "../../icons";
+import { Close } from "../../icons/Close";
+import { ArrowLeft } from "../../icons/ArrowLeft";
 
 const MotionBox = motion.create(Box);
 
@@ -97,6 +101,48 @@ const columnVariants: Variants = {
     },
   },
 };
+const containerMenuMobile: Variants = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.05,
+    },
+  },
+
+  exit: {
+    transition: {
+      staggerChildren: 0.05,
+      staggerDirection: -1,
+    },
+  },
+};
+
+const itemMenuMobile: Variants = {
+  initial: {
+    opacity: 0,
+    y: 0,
+    visibility: "hidden",
+  },
+  animate: {
+    opacity: 1,
+    y: -10,
+    visibility: "visible",
+    transition: {
+      duration: 0.25,
+      ease: "easeOut",
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: 0,
+    x: 0,
+    visibility: "hidden",
+    transition: {
+      duration: 0.25,
+      ease: "easeIn",
+    },
+  },
+};
 
 export const Home = () => {
   const theme = useTheme();
@@ -119,11 +165,16 @@ export const Home = () => {
     country: "US",
     language: "EN",
   });
- 
+
+  // const navigate = useNavigate();
   const [openMenuMobile, setOpenMenuMobile] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
   const activeMenu = activeIndex !== null ? menuItems[activeIndex] : null;
+
+  const onMenuMobile = () => {
+    setOpenMenuMobile(!openMenuMobile);
+  };
 
   const activeItems =
     activeMenu && data
@@ -224,7 +275,7 @@ export const Home = () => {
               <IconButton size="small">
                 <Bag />
               </IconButton>
-              <IconButton size="small" onClick={() => setOpenMenuMobile(true)}>
+              <IconButton size="small" onClick={onMenuMobile}>
                 <Bars />
               </IconButton>
             </Box>
@@ -232,20 +283,155 @@ export const Home = () => {
         </Toolbar>
       </Box>
 
-      <AnimatePresence mode="sync">
-
+      <AnimatePresence mode="wait">
         {openMenuMobile && (
-          <MotionBox 
-           initial={{opacity: 0}}
-           animate={{opacity: 1}}
-           exit={{opacity: 0}}
+          <>
+            <MotionBox
+              key="mobile-menu"
+              initial={{ opacity: 0, visibility: "hidden", height: "0%" }}
+              animate={{ opacity: 1, visibility: "visible", height: "100%" }}
+              exit={{ opacity: 0, visibility: "hidden", height: "0%" }}
+              transition={{
+                duration: 0.5,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              sx={{
+                width: "100%",
+                height: "100%",
+                backgroundColor: theme.palette.common.white,
+                position: "fixed",
+                top: 0,
+                zIndex: (theme) => theme.zIndex.drawer + 1,
+              }}
+            >
+              <GlobalStyles
+                styles={{
+                  body: { overflow: "hidden" },
+                }}
+              />
 
-           sx={{width: "100%", height: 400, backgroundColor: "red"}}
-           >
-            
-          </MotionBox>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  padding: 2,
+                }}
+              >
+                <IconButton
+                  size="small"
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1,
+                    opacity: activeMenu ? 1 : 0,
+                    transition: "opacity 0.6s ease",
+                    borderRadius: "8px !important",
+                  }}
+                  onClick={closeMenu}
+                >
+                  <ArrowLeft sx={{ width: 20, height: 20 }} />
+                  {activeMenu && (
+                    <Typography sx={{ color: theme.palette.secondary.main }}>
+                      {" "}
+                      {activeItems[0].handle.split("-")[0]}{" "}
+                    </Typography>
+                  )}
+                </IconButton>
+                <IconButton size="small" onClick={onMenuMobile}>
+                  <Close />
+                </IconButton>
+              </Box>
+
+              <AnimatePresence mode="wait">
+                {!activeMenu ? (
+                  <MotionBox
+                    key="main-menu"
+                    variants={containerMenuMobile}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    sx={{
+                      p: 5,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 4,
+                    }}
+                  >
+                    {menuItems.map((item, index) => {
+                      const active = index === activeIndex;
+                      return (
+                        <MotionBox key={item.key} variants={itemMenuMobile}>
+                          <ButtonBase
+                            onClick={() => {
+                              openMenu(index);
+                            }}
+                            sx={{
+                              display: "flex",
+                              width: "100%",
+                              justifyContent: "space-between",
+                              textDecoration: "none",
+                              fontSize: 25,
+                              fontWeight: 600,
+                              color: active
+                                ? "red"
+                                : theme.palette.secondary.main,
+                              padding: "5px",
+                            }}
+                          >
+                            {item.label}
+                            {item.items && (
+                              <ArrowRight
+                                htmlColor={
+                                  active ? "red" : theme.palette.secondary.main
+                                }
+                              />
+                            )}
+                          </ButtonBase>
+                        </MotionBox>
+                      );
+                    })}
+                  </MotionBox>
+                ) : (
+                  <MotionBox
+                    key="active-menu-item"
+                    variants={containerMenuMobile}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    sx={{
+                      p: 5,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 4,
+                    }}
+                  >
+                    {activeItems.map((group) => {
+                      return (
+                        <MotionBox key={group.id} variants={itemMenuMobile}>
+                          <ButtonBase
+                            sx={{
+                              display: "flex",
+                              width: "100%",
+                              justifyContent: "space-between",
+                              textDecoration: "none",
+                              fontSize: 25,
+                              fontWeight: 600,
+                              color: theme.palette.secondary.main,
+                              padding: "5px",
+                            }}
+                          >
+                            {group.items[0].title}
+                          </ButtonBase>
+                        </MotionBox>
+                      );
+                    })}
+                  </MotionBox>
+                )}
+              </AnimatePresence>
+            </MotionBox>
+          </>
         )}
-
       </AnimatePresence>
 
       {/* DESKTOP MENU  */}
@@ -416,7 +602,7 @@ export const Home = () => {
                     height: 500,
                     overflow: "hidden",
                     backgroundColor: "rgba(255, 255, 255, 0.9)",
-                    backdropFilter: "saturate(100%) blur(5px)",
+                    backdropFilter: "saturate(180%) blur(15px)",
                     boxShadow: `inset 0 1px 0 0 ${theme.palette.customColor?.dark}`,
                   }}
                 >
@@ -458,6 +644,7 @@ export const Home = () => {
                             maxWidth: maxWidth,
                             display: "flex",
                             justifyContent: "center",
+                            marginInline: 3,
                           }}
                         >
                           {activeItems.map((group) => {
@@ -534,8 +721,8 @@ export const Home = () => {
                           >
                             <img
                               style={{
-                                width: "100%",
-                                height: "100%",
+                                width: 350,
+                                height: 468,
                                 borderRadius: 15,
                               }}
                               loading="lazy"
@@ -601,6 +788,12 @@ export const Home = () => {
           )}
         </AnimatePresence>
       </Box>
+
+      <Typography variant="h2">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur
+        accusantium dolore ipsa impedit iste, eius voluptates unde laborum optio
+        neque, praesentium atque rem non. Quod quae expedita optio eaque ipsam!
+      </Typography>
     </React.Fragment>
   );
 };

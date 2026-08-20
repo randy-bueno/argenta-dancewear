@@ -1,0 +1,18 @@
+import { SvgIcon, useTheme, type SvgIconProps } from "@mui/material";
+
+export const ArrowLeft = (props: SvgIconProps) => {
+  const theme = useTheme();
+  return (
+    <SvgIcon
+      width={props.width || 24}
+      height={props.height || 24}
+      viewBox="0 0 640 640"
+      {...props}
+    >
+      <path
+        fill={props.htmlColor || theme.palette.secondary.main}
+        d="M164.7 331.3C158.5 325.1 158.5 314.9 164.7 308.7L372.7 100.7C378.9 94.5 389.1 94.5 395.3 100.7C401.5 106.9 401.5 117.1 395.3 123.3L198.6 320L395.3 516.7C401.5 522.9 401.5 533.1 395.3 539.3C389.1 545.5 378.9 545.5 372.7 539.3L164.7 331.3z"
+      />
+    </SvgIcon>
+  );
+};

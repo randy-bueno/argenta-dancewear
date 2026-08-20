@@ -76,10 +76,4 @@ export const menuItems = [
     color: "black",
     items: false,
   },
-  {
-    label: "Sale",
-    key: "sale",
-    color: "red",
-    items: false,
-  },
 ];
