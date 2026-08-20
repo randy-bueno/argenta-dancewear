@@ -105,13 +105,13 @@ const containerMenuMobile: Variants = {
   initial: {},
   animate: {
     transition: {
-      staggerChildren: 0.05,
+      staggerChildren: 0.03,
     },
   },
 
   exit: {
     transition: {
-      staggerChildren: 0.05,
+      staggerChildren: 0.03,
       staggerDirection: -1,
     },
   },
@@ -125,7 +125,7 @@ const itemMenuMobile: Variants = {
   },
   animate: {
     opacity: 1,
-    y: -10,
+    y: 8,
     visibility: "visible",
     transition: {
       duration: 0.25,
@@ -135,10 +135,9 @@ const itemMenuMobile: Variants = {
   exit: {
     opacity: 0,
     y: 0,
-    x: 0,
     visibility: "hidden",
     transition: {
-      duration: 0.25,
+      duration: 0.3,
       ease: "easeIn",
     },
   },
@@ -150,6 +149,7 @@ export const Home = () => {
     handles: [
       "women-shoes",
       "women-dancewear",
+      "women-ballroom",
       "women-tights",
       "women-collections",
       "men-shoes",
@@ -158,6 +158,7 @@ export const Home = () => {
       "men-collections",
       "children-shoes",
       "children-dancewear",
+      "children-ballroom",
       "children-tights",
       "children-collections",
       "accessories",
@@ -199,7 +200,7 @@ export const Home = () => {
     setActiveIndex(null);
   }, []);
 
-  const maxWidth = 1100;
+  const maxWidth = 1200;
 
   return (
     <React.Fragment>
@@ -333,8 +334,8 @@ export const Home = () => {
                   <ArrowLeft sx={{ width: 20, height: 20 }} />
                   {activeMenu && (
                     <Typography sx={{ color: theme.palette.secondary.main }}>
-                      {" "}
-                      {activeItems[0].handle.split("-")[0]}{" "}
+                     
+                      {activeMenu.label}
                     </Typography>
                   )}
                 </IconButton>
@@ -373,9 +374,7 @@ export const Home = () => {
                               textDecoration: "none",
                               fontSize: 25,
                               fontWeight: 600,
-                              color: active
-                                ? "red"
-                                : theme.palette.secondary.main,
+                              color: theme.palette.secondary.main,
                               padding: "5px",
                             }}
                           >
@@ -400,10 +399,12 @@ export const Home = () => {
                     animate="animate"
                     exit="exit"
                     sx={{
-                      p: 5,
+                      padding: "5px 15px",
                       display: "flex",
                       flexDirection: "column",
                       gap: 4,
+                      maxHeight: "90%",
+                      overflow: "auto",
                     }}
                   >
                     {activeItems.map((group) => {
@@ -412,17 +413,52 @@ export const Home = () => {
                           <ButtonBase
                             sx={{
                               display: "flex",
+                              justifyContent: "flex-start",
+                              alignItems: "center",
+                              gap: 1,
                               width: "100%",
-                              justifyContent: "space-between",
                               textDecoration: "none",
-                              fontSize: 25,
+                              fontSize: 23,
                               fontWeight: 600,
                               color: theme.palette.secondary.main,
-                              padding: "5px",
+                              padding: 1,
+                              mb: 2,
                             }}
                           >
                             {group.items[0].title}
+                            <ArrowRight sx={{width: 15, height: 15}}/>
                           </ButtonBase>
+
+                          <Box
+                            component="ul"
+                            sx={{
+                              display: "flex",
+                              width: "100%",
+                              listStyle: "none",
+                              flexDirection: "column",
+                              gap: 2,
+                              p: 0,
+                              m: 0,
+                            }}
+                          >
+                            {group.items.slice(1).map((g) => (
+                              <Box component="li">
+                                <ButtonBase
+                                  sx={{
+                                    width: "100%",
+                                    display: "flex",
+                                    fontWeight: "500 !important",
+                                    justifyContent: "flex-start",
+                                    color: theme.palette.secondary[500],
+                                    textDecoration: "none",
+                                    padding: 2,
+                                  }}
+                                >
+                                  {g.title}
+                                </ButtonBase>
+                              </Box>
+                            ))}
+                          </Box>
                         </MotionBox>
                       );
                     })}
