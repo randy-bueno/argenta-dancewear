@@ -2,8 +2,9 @@ import women from "../assets/women.webp";
 import men from "../assets/men.webp";
 import kids from "../assets/kids.webp";
 import accessories from "../assets/accessories.webp";
+import type { IMenuItems } from "../interfaces/Menu";
 
-export const menuItems = [
+export const menuItems: IMenuItems[] = [
   {
     label: "Home",
     key: "home",

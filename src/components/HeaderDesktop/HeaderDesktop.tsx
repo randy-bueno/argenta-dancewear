@@ -1,0 +1,452 @@
+import type { IMenuItems } from "../../interfaces/Menu";
+import type { Menu } from "../../interfaces/Shopify";
+import { Box, Link, Toolbar, Typography, useTheme } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
+import { ArrowDown, ArrowRight, Bag, Logo, Search, User } from "../../icons";
+import { AnimatePresence, motion, type Variants } from "motion/react";
+
+type HeaderDesktopProps = {
+  activeMenu: IMenuItems | null;
+  closeMenu: () => void;
+  menuItems: IMenuItems[];
+  activeIndex: number | null;
+  openMenu: (nextIndex: number) => void;
+  activeItems: Menu[];
+  direction: number;
+};
+
+const pageVariants: Variants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 45 : -45,
+    opacity: 0,
+  }),
+
+  center: {
+    x: 0,
+    opacity: 1,
+    transition: {
+      x: {
+        type: "spring",
+        stiffness: 420,
+        damping: 37,
+        mass: 0.76,
+      },
+      opacity: {
+        duration: 0.16,
+        ease: "easeOut",
+      },
+    },
+  },
+
+  exit: (direction: number) => ({
+    x: direction > 0 ? -45 : 45,
+    opacity: 0,
+    transition: {
+      x: {
+        type: "spring",
+        stiffness: 500,
+        damping: 42,
+        mass: 0.7,
+      },
+      opacity: {
+        duration: 0.12,
+        ease: "easeIn",
+      },
+    },
+  }),
+};
+
+const columnsContainer: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      delayChildren: 0.18,
+      staggerChildren: 0.055,
+    },
+  },
+};
+
+const columnVariants: Variants = {
+  hidden: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? 10 : -10,
+  }),
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.26,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const MotionBox = motion.create(Box);
+
+export const HeaderDesktop = ({
+  activeMenu,
+  closeMenu,
+  menuItems,
+  activeIndex,
+  openMenu,
+  activeItems,
+  direction,
+}: HeaderDesktopProps) => {
+  const theme = useTheme();
+  const maxWidth = 1200;
+  return (
+    <Box
+      component="nav"
+      onMouseLeave={closeMenu}
+      sx={{
+        position: "sticky !important",
+        top: 0,
+        left: 0,
+        display: { xs: "none", md: "flex" },
+        justifyContent: "center",
+        alignItems: "center",
+        height: 65,
+        zIndex: (theme) => theme.zIndex.appBar,
+      }}
+    >
+      <Toolbar
+        sx={{
+          display: { xs: "none", md: "flex" },
+          justifyContent: "center",
+          backgroundColor: "rgba(255, 255, 255, 0.9)",
+          backdropFilter: "saturate(100%) blur(12px)",
+          width: "100%",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            maxWidth: maxWidth,
+            width: "100%",
+          }}
+        >
+          <Box sx={{ flex: 1, maxWidth: 120 }}>
+            <Link component={RouterLink} to="/">
+              <Logo sx={{ width: 50, height: 50 }} />
+            </Link>
+          </Box>
+
+          <Box
+            component="ul"
+            sx={{
+              position: "relative",
+              zIndex: 20,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 3,
+              maxWidth: 650,
+              width: "100%",
+              listStyle: "none",
+              p: 0,
+              m: 0,
+              height: 50,
+            }}
+          >
+            {menuItems.map((item, index) => {
+              const active = index === activeIndex;
+              return (
+                <Box component="li" key={item.key}>
+                  <Link
+                    component={RouterLink}
+                    to={`${item.key}`}
+                    onMouseEnter={() => openMenu(index)}
+                    onFocus={() => openMenu(index)}
+                    sx={{
+                      position: "relative",
+                      display: "flex",
+                      alignItems: "center",
+                      height: 35,
+                      textDecoration: "none",
+                      color: item.color,
+                      fontSize: 13,
+                      fontWeight: 500,
+                      textTransform: "uppercase",
+                      transition: "opacity 180ms ease",
+                    }}
+                  >
+                    {item.label}
+
+                    <Box
+                      sx={{
+                        display: item.items == true ? "flex" : "none",
+                        position: "relative",
+                        right: -3,
+                        transform: `rotate(${active ? `180deg` : `0deg`})`,
+                        transition: "transform 180ms ease",
+                      }}
+                    >
+                      <ArrowDown sx={{ width: 14, height: 14 }} />
+                    </Box>
+
+                    {active && (
+                      <MotionBox
+                        layoutId="menu-inidicador"
+                        sx={{
+                          position: "absolute",
+                          height: "2px",
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          bgcolor: "black",
+                          borderRadius: "100vmax",
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 35,
+                        }}
+                      />
+                    )}
+                  </Link>
+                </Box>
+              );
+            })}
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              gap: 3,
+              alignItems: "center",
+              justifyContent: "flex-end",
+              width: 120,
+              height: 50,
+            }}
+          >
+            <Search />
+            <User />
+            <Bag />
+          </Box>
+        </Box>
+      </Toolbar>
+
+      <AnimatePresence mode="sync">
+        {activeMenu && activeIndex !== null && activeItems.length > 0 && (
+          <MotionBox
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{
+              height: {
+                duration: 0.4,
+                ease: [0.22, 1, 0.36, 1],
+              },
+              opacity: { duration: 0.3, ease: "easeOut" },
+            }}
+            sx={{
+              position: "absolute",
+              top: 64,
+              left: 0,
+              right: 0,
+              zIndex: 10,
+              overflow: "hidden",
+            }}
+          >
+            <Box
+              sx={{
+                position: "relative",
+                width: "100%",
+                height: 500,
+                overflow: "hidden",
+                backgroundColor: "rgba(255, 255, 255, 0.9)",
+                backdropFilter: "saturate(180%) blur(12px)",
+                boxShadow: `inset 0 1px 0 0 ${theme.palette.customColor?.dark}`,
+              }}
+            >
+              <Box
+                sx={{
+                  position: "absolute",
+                  inset: 0,
+                  overflow: "hidden",
+                }}
+              >
+                <AnimatePresence
+                  initial={false}
+                  custom={direction}
+                  mode="popLayout"
+                >
+                  <MotionBox
+                    key={activeIndex}
+                    custom={direction}
+                    variants={pageVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      position: "absolute",
+                      inset: 0,
+                      paddingBlock: 4,
+                    }}
+                  >
+                    <MotionBox
+                      custom={direction}
+                      variants={columnsContainer}
+                      initial="hidden"
+                      animate="visible"
+                      sx={{
+                        width: "100%",
+                        height: "100%",
+                        maxWidth: maxWidth,
+                        display: "flex",
+                        justifyContent: "center",
+                        marginInline: 3,
+                      }}
+                    >
+                      {activeItems.map((group) => {
+                        const titleItem = group.items[0];
+                        if (!titleItem) return null;
+                        return (
+                          <MotionBox
+                            key={group.id}
+                            custom={direction}
+                            variants={columnVariants}
+                            sx={{
+                              minWidth: 0,
+                              flex: 1,
+                              display: "flex",
+                              justifyContent: "space-between",
+                            }}
+                          >
+                            <Box>
+                              <Link
+                                component={RouterLink}
+                                to={`/collections/${titleItem.resource?.handle ?? "#"}`}
+                                sx={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: 1,
+                                  mb: 4,
+                                  color: "black",
+                                  textTransform: "uppercase",
+                                  textDecoration: "none",
+                                  fontSize: 13,
+                                  fontWeight: 600,
+                                  transition: "opacity 0.15s ease",
+                                  "&:hover": {
+                                    opacity: 0.6,
+                                  },
+                                }}
+                              >
+                                {titleItem.title}
+                                <ArrowRight sx={{ width: 13, height: 13 }} />
+                              </Link>
+
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  gap: 3,
+                                }}
+                              >
+                                {group.items.slice(1).map((item) => (
+                                  <Link
+                                    key={item.id}
+                                    component={RouterLink}
+                                    to={`/collections/${item.resource?.handle ?? "#"}`}
+                                    sx={{
+                                      position: "relative",
+                                      color: "#252525",
+                                      fontSize: 14,
+                                      fontWeight: 400,
+                                      lineHeight: 1.2,
+                                      textDecoration: "none",
+                                      transition: "opacity 0.15s ease",
+                                      "&:hover": {
+                                        opacity: 0.6,
+                                      },
+                                    }}
+                                  >
+                                    {item.title}
+                                  </Link>
+                                ))}
+                              </Box>
+                            </Box>
+                          </MotionBox>
+                        );
+                      })}
+
+                      <MotionBox
+                        sx={{
+                          display: activeMenu.image?.img ? "flex" : "none",
+                          position: "relative",
+                        }}
+                      >
+                        <img
+                          style={{
+                            width: 350,
+                            height: 468,
+                            borderRadius: 15,
+                          }}
+                          loading="lazy"
+                          src={activeMenu.image?.img}
+                          alt="dd"
+                        />
+                        <Box
+                          sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "flex-start",
+                            gap: 2,
+                            position: "absolute",
+                            bottom: 20,
+                            left: 20,
+                          }}
+                        >
+                          <Box>
+                            <Typography
+                              sx={{
+                                color: theme.palette.common.white,
+                                fontSize: 20,
+                              }}
+                            >
+                              {activeMenu.image?.title}
+                            </Typography>
+                            <Typography
+                              sx={{
+                                color: theme.palette.customColor?.dark,
+                                fontSize: 12,
+                                fontWeight: 300,
+                                maxWidth: 200,
+                              }}
+                            >
+                              {activeMenu.image?.description}
+                            </Typography>
+                          </Box>
+                          <Link
+                            component={RouterLink}
+                            variant="button"
+                            to=""
+                            sx={{
+                              fontSize: 12,
+                              padding: "8px 10px",
+                              fontWeight: 400,
+                              textDecoration: "none",
+                              boxShadow: `0px 0px 0px 1px ${theme.palette.common.white}`,
+                              borderRadius: 1,
+                              color: theme.palette.common.white,
+                            }}
+                          >
+                            {activeMenu.image?.label}
+                          </Link>
+                        </Box>
+                      </MotionBox>
+                    </MotionBox>
+                  </MotionBox>
+                </AnimatePresence>
+              </Box>
+            </Box>
+          </MotionBox>
+        )}
+      </AnimatePresence>
+    </Box>
+  );
+};

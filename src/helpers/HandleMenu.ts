@@ -1,0 +1,17 @@
+export const handleMenu: string[] = [
+  "women-shoes",
+  "women-dancewear",
+  "women-ballroom",
+  "women-tights",
+  "women-collections",
+  "men-shoes",
+  "men-dancewear",
+  "men-tights",
+  "men-collections",
+  "children-shoes",
+  "children-dancewear",
+  "children-ballroom",
+  "children-tights",
+  "children-collections",
+  "accessories",
+];
