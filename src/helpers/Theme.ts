@@ -66,7 +66,7 @@ export const Theme = createTheme({
     Small: 300,
   },
   typography: {
-    fontFamily: "Inter Variable",
+    fontFamily: "'Open Sans Variable', sans-serif",
   },
   components: {
     MuiButtonBase: {

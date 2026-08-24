@@ -1,5 +1,6 @@
-import { SvgIcon, type SvgIconProps } from "@mui/material";
+import { SvgIcon, useTheme, type SvgIconProps } from "@mui/material";
 export const Logo = (props: SvgIconProps) => {
+  const theme = useTheme();
   return (
     <SvgIcon
       viewBox="45 39 1160.71 1113.93"
@@ -9,7 +10,8 @@ export const Logo = (props: SvgIconProps) => {
     >
       <g
         transform="translate(0.000000,1254.000000) scale(0.100000,-0.100000)"
-        fill="#000"
+        fill={props.htmlColor || theme.palette.common.black}
+        style={{ transition: "fill 0.3s ease" }}
         stroke="none"
       >
         <path d="M6164 12092 c-14 -31 -72 -163 -129 -292 -56 -129 -177 -390 -267 -580 -91 -190 -231 -482 -311 -650 -237 -500 -710 -1474 -916 -1889 -61 -123 -110 -225 -109 -226 5 -4 340 -27 343 -23 2 1 249 498 550 1103 l547 1100 24 -40 c77 -125 1424 -2851 1589 -3213 l42 -93 259 -157 c369 -226 600 -373 997 -639 192 -127 347 -229 345 -225 -14 31 -282 573 -731 1477 -504 1017 -880 1767 -1801 3597 l-406 808 -26 -58z" />

@@ -8,25 +8,25 @@ export const menuItems: IMenuItems[] = [
   {
     label: "Home",
     key: "home",
-    color: "black",
+    color: "white",
     items: false,
   },
   {
     label: "Store",
     key: "store",
-    color: "black",
+    color: "white",
     items: false,
   },
   {
     label: "New",
     key: "new",
-    color: "black",
+    color: "white",
     items: false,
   },
   {
     label: "Women",
     key: "women",
-    color: "black",
+    color: "white",
     items: true,
     image: {
       img: women,
@@ -38,7 +38,7 @@ export const menuItems: IMenuItems[] = [
   {
     label: "Men",
     key: "men",
-    color: "black",
+    color: "white",
     items: true,
     image: {
       img: men,
@@ -50,7 +50,7 @@ export const menuItems: IMenuItems[] = [
   {
     label: "Kids",
     key: "children",
-    color: "black",
+    color: "white",
     items: true,
     image: {
       img: kids,
@@ -62,7 +62,7 @@ export const menuItems: IMenuItems[] = [
   {
     label: "Accessories",
     key: "accessories",
-    color: "black",
+    color: "white",
     items: true,
     image: {
       img: accessories,
@@ -74,7 +74,7 @@ export const menuItems: IMenuItems[] = [
   {
     label: "Catalog",
     key: "catalog",
-    color: "black",
+    color: "white",
     items: false,
   },
 ];

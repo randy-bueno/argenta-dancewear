@@ -1,7 +1,7 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/open-sans/wght.css";
 
 * {
-  font-family: "Inter Variable";
+  font-family: "Open Sans Variable", sans-serif;
 }
 
 body {

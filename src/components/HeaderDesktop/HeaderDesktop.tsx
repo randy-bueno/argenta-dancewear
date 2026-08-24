@@ -92,8 +92,12 @@ export const HeaderDesktop = ({
   activeItems,
   direction,
 }: HeaderDesktopProps) => {
+
   const theme = useTheme();
   const maxWidth = 1200;
+  const isOpen = activeMenu && activeIndex !== null && activeItems.length > 0;
+  const themeColor = isOpen ? theme.palette.common.black : theme.palette.common.white;
+
   return (
     <Box
       component="nav"
@@ -106,16 +110,16 @@ export const HeaderDesktop = ({
         justifyContent: "center",
         alignItems: "center",
         height: 65,
-        zIndex: (theme) => theme.zIndex.appBar,
+        zIndex: theme.zIndex.appBar,
       }}
     >
       <Toolbar
         sx={{
           display: { xs: "none", md: "flex" },
           justifyContent: "center",
-          backgroundColor: "rgba(255, 255, 255, 0.9)",
-          backdropFilter: "saturate(100%) blur(12px)",
+          backgroundColor: "transparent !important",
           width: "100%",
+          zIndex: theme.zIndex.appBar,
         }}
       >
         <Box
@@ -128,7 +132,10 @@ export const HeaderDesktop = ({
         >
           <Box sx={{ flex: 1, maxWidth: 120 }}>
             <Link component={RouterLink} to="/">
-              <Logo sx={{ width: 50, height: 50 }} />
+              <Logo
+                sx={{ width: 50, height: 50 }}
+                htmlColor={themeColor}
+              />
             </Link>
           </Box>
 
@@ -164,11 +171,13 @@ export const HeaderDesktop = ({
                       alignItems: "center",
                       height: 35,
                       textDecoration: "none",
-                      color: item.color,
+                      color: isOpen
+                        ? theme.palette.common.black
+                        : theme.palette.common.white,
                       fontSize: 13,
                       fontWeight: 500,
                       textTransform: "uppercase",
-                      transition: "opacity 180ms ease",
+                      transition: "all 180ms ease",
                     }}
                   >
                     {item.label}
@@ -182,7 +191,10 @@ export const HeaderDesktop = ({
                         transition: "transform 180ms ease",
                       }}
                     >
-                      <ArrowDown sx={{ width: 14, height: 14 }} />
+                      <ArrowDown
+                        sx={{ width: 14, height: 14 }}
+                        htmlColor={themeColor}
+                      />
                     </Box>
 
                     {active && (
@@ -194,7 +206,7 @@ export const HeaderDesktop = ({
                           left: 0,
                           right: 0,
                           bottom: 0,
-                          bgcolor: "black",
+                          bgcolor: themeColor,
                           borderRadius: "100vmax",
                         }}
                         transition={{
@@ -220,15 +232,21 @@ export const HeaderDesktop = ({
               height: 50,
             }}
           >
-            <Search />
-            <User />
-            <Bag />
+            <Search
+              htmlColor={themeColor}
+            />
+            <User
+              htmlColor={themeColor}
+            />
+            <Bag
+              htmlColor={themeColor}
+            />
           </Box>
         </Box>
       </Toolbar>
 
       <AnimatePresence mode="sync">
-        {activeMenu && activeIndex !== null && activeItems.length > 0 && (
+        {isOpen && (
           <MotionBox
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -242,7 +260,7 @@ export const HeaderDesktop = ({
             }}
             sx={{
               position: "absolute",
-              top: 64,
+              top: 0,
               left: 0,
               right: 0,
               zIndex: 10,
@@ -253,7 +271,7 @@ export const HeaderDesktop = ({
               sx={{
                 position: "relative",
                 width: "100%",
-                height: 500,
+                height: 564,
                 overflow: "hidden",
                 backgroundColor: "rgba(255, 255, 255, 0.9)",
                 backdropFilter: "saturate(180%) blur(12px)",
@@ -284,7 +302,8 @@ export const HeaderDesktop = ({
                       justifyContent: "center",
                       position: "absolute",
                       inset: 0,
-                      paddingBlock: 4,
+                      paddingBlock: 5,
+                      top: 64,
                     }}
                   >
                     <MotionBox

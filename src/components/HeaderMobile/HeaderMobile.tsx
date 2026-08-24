@@ -86,6 +86,11 @@ export const HeaderMobile = ({
     setOpenMenuMobile(!openMenuMobile);
   };
 
+  const isOpen = activeMenu && activeIndex !== null && activeItems.length > 0;
+  const themeColor = isOpen
+    ? theme.palette.common.black
+    : theme.palette.common.white;
+
   return (
     <Box>
       <Box
@@ -96,7 +101,7 @@ export const HeaderMobile = ({
           top: 0,
           backgroundColor: "transparent",
           zIndex: theme.zIndex.appBar,
-          height: 55,
+          height: 60,
         }}
       >
         <Toolbar
@@ -105,8 +110,6 @@ export const HeaderMobile = ({
             flex: 1,
             justifyContent: "center",
             flexDirection: "column",
-            backgroundColor: "rgba(255, 255, 255, 0.9)",
-            backdropFilter: "saturate(100%) blur(5px)",
           }}
         >
           <Box
@@ -118,21 +121,21 @@ export const HeaderMobile = ({
             }}
           >
             <Link component={RouterLink} to="/">
-              <Logo sx={{ width: 40, height: 40 }} />
+              <Logo sx={{ width: 42, height: 42 }} htmlColor={themeColor} />
             </Link>
 
             <Box sx={{ display: "flex", gap: 1 }}>
               <IconButton size="small">
-                <Search />
+                <Search htmlColor={themeColor} />
               </IconButton>
               <IconButton size="small">
-                <User />
+                <User htmlColor={themeColor} />
               </IconButton>
               <IconButton size="small">
-                <Bag />
+                <Bag htmlColor={themeColor} />
               </IconButton>
               <IconButton size="small" onClick={onMenuMobile}>
-                <Bars />
+                <Bars htmlColor={themeColor} />
               </IconButton>
             </Box>
           </Box>
@@ -144,18 +147,29 @@ export const HeaderMobile = ({
           <>
             <MotionBox
               key="mobile-menu"
-              initial={{ opacity: 0, visibility: "hidden", height: "0%" }}
-              animate={{ opacity: 1, visibility: "visible", height: "100%" }}
-              exit={{ opacity: 0, visibility: "hidden", height: "0%" }}
+              initial={{
+                opacity: 0,
+                height: "0dvh",
+              }}
+              animate={{
+                opacity: 1,
+                height: "100dvh",
+              }}
+              exit={{
+                opacity: 0,
+                height: "0dvh",
+              }}
               transition={{
-                duration: 0.5,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 0.3,
+                opacity: { duration: 0.25 },
+                ease: "easeOut",
               }}
               sx={{
                 width: "100%",
                 height: "100%",
                 backgroundColor: theme.palette.common.white,
                 position: "fixed",
+                overflow: "hidden",
                 top: 0,
                 zIndex: (theme) => theme.zIndex.drawer + 1,
               }}
@@ -179,16 +193,18 @@ export const HeaderMobile = ({
                   sx={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 1,
+                    gap: 2,
                     opacity: activeMenu ? 1 : 0,
                     transition: "opacity 0.6s ease",
                     borderRadius: "8px !important",
                   }}
                   onClick={closeMenu}
                 >
-                  <ArrowLeft sx={{ width: 20, height: 20 }} />
+                  <ArrowLeft sx={{ width: 15, height: 15 }} />
                   {activeMenu && (
-                    <Typography sx={{ color: theme.palette.secondary.main }}>
+                    <Typography
+                      sx={{ color: theme.palette.secondary.main, fontSize: 14 }}
+                    >
                       {activeMenu.label}
                     </Typography>
                   )}
