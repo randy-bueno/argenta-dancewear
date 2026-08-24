@@ -8,8 +8,8 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import React, { useState } from "react";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { ArrowRight, Bag, Bars, Logo, Search, User } from "../../icons";
 import { AnimatePresence } from "motion/react";
 import { motion, type Variants } from "framer-motion";
@@ -22,7 +22,6 @@ type HeaderMobileProps = {
   activeMenu: IMenuItems | null;
   closeMenu: () => void;
   menuItems: IMenuItems[];
-  activeIndex: number | null;
   openMenu: (nextIndex: number) => void;
   activeItems: Menu[];
 };
@@ -75,34 +74,43 @@ export const HeaderMobile = ({
   activeMenu,
   closeMenu,
   menuItems,
-  activeIndex,
   openMenu,
   activeItems,
 }: HeaderMobileProps) => {
   const theme = useTheme();
+  const navigate = useNavigate();
+  const pathDark = ["/"];
   const [openMenuMobile, setOpenMenuMobile] = useState(false);
 
   const onMenuMobile = () => {
     setOpenMenuMobile(!openMenuMobile);
   };
 
-  const isOpen = !activeMenu && activeIndex !== null && activeItems.length > 0;
-  
-  const themeColor = isOpen
-    ? theme.palette.common.black
-    : theme.palette.common.white;
+  const themeColor = pathDark.includes(location.pathname)
+    ? theme.palette.common.white
+    : theme.palette.common.black;
+
+  const themeMenuBgColor = pathDark.includes(location.pathname)
+    ? "#262627"
+    : "#ffffff";
+
+  const themeNavBgColor = pathDark.includes(location.pathname)
+    ? "transparent"
+    : "rgba(255, 255, 255, 0.9)";
 
   return (
-    <Box>
+    <React.Fragment>
       <Box
         component="nav"
         sx={{
           display: { xs: "flex", md: "none" },
-          position: "sticky",
+          position: "sticky !important",
           top: 0,
-          backgroundColor: "transparent",
+          backgroundColor: themeNavBgColor,
+          backdropFilter: pathDark.includes(location.pathname)
+            ? null
+            : "saturate(180%) blur(10px)",
           zIndex: theme.zIndex.appBar,
-          height: 60,
         }}
       >
         <Toolbar
@@ -168,7 +176,7 @@ export const HeaderMobile = ({
               sx={{
                 width: "100%",
                 height: "100%",
-                backgroundColor: theme.palette.common.white,
+                backgroundColor: themeMenuBgColor,
                 position: "fixed",
                 overflow: "hidden",
                 top: 0,
@@ -201,17 +209,18 @@ export const HeaderMobile = ({
                   }}
                   onClick={closeMenu}
                 >
-                  <ArrowLeft sx={{ width: 15, height: 15 }} />
+                  <ArrowLeft
+                    sx={{ width: 15, height: 15 }}
+                    htmlColor={themeColor}
+                  />
                   {activeMenu && (
-                    <Typography
-                      sx={{ color: theme.palette.secondary.main, fontSize: 14 }}
-                    >
+                    <Typography sx={{ color: themeColor, fontSize: 14 }}>
                       {activeMenu.label}
                     </Typography>
                   )}
                 </IconButton>
                 <IconButton size="small" onClick={onMenuMobile}>
-                  <Close />
+                  <Close htmlColor={themeColor} />
                 </IconButton>
               </Box>
 
@@ -231,11 +240,17 @@ export const HeaderMobile = ({
                     }}
                   >
                     {menuItems.map((item, index) => {
-                      const active = index === activeIndex;
+                      //  const active = index === activeIndex;
                       return (
                         <MotionBox key={item.key} variants={itemMenuMobile}>
                           <ButtonBase
                             onClick={() => {
+                              if (!item.items) {
+                                closeMenu();
+                                navigate(`/${item.key}`);
+                                setOpenMenuMobile(false);
+                                return;
+                              }
                               openMenu(index);
                             }}
                             sx={{
@@ -244,18 +259,14 @@ export const HeaderMobile = ({
                               justifyContent: "space-between",
                               textDecoration: "none",
                               fontSize: 25,
-                              fontWeight: 600,
-                              color: theme.palette.secondary.main,
+                              fontWeight: "600 !important",
+                              color: themeColor,
                               padding: "5px",
                             }}
                           >
                             {item.label}
                             {item.items && (
-                              <ArrowRight
-                                htmlColor={
-                                  active ? "red" : theme.palette.secondary.main
-                                }
-                              />
+                              <ArrowRight htmlColor={themeColor} />
                             )}
                           </ButtonBase>
                         </MotionBox>
@@ -274,7 +285,7 @@ export const HeaderMobile = ({
                       display: "flex",
                       flexDirection: "column",
                       gap: 4,
-                      maxHeight: "90%",
+                      maxHeight: "95%",
                       overflow: "auto",
                     }}
                   >
@@ -291,13 +302,16 @@ export const HeaderMobile = ({
                               textDecoration: "none",
                               fontSize: 23,
                               fontWeight: 600,
-                              color: theme.palette.secondary.main,
+                              color: themeColor,
                               padding: 1,
                               mb: 2,
                             }}
                           >
                             {group.items[0].title}
-                            <ArrowRight sx={{ width: 16, height: 16 }} />
+                            <ArrowRight
+                              sx={{ width: 16, height: 16 }}
+                              htmlColor={themeColor}
+                            />
                           </ButtonBase>
 
                           <Box
@@ -318,10 +332,11 @@ export const HeaderMobile = ({
                                   sx={{
                                     width: "100%",
                                     display: "flex",
-                                    fontWeight: "500 !important",
+                                    fontWeight: "400 !important",
                                     justifyContent: "flex-start",
-                                    color: theme.palette.secondary[500],
+                                    color: themeColor,
                                     textDecoration: "none",
+                                    fontSize: 15,
                                     padding: 2,
                                   }}
                                 >
@@ -340,6 +355,6 @@ export const HeaderMobile = ({
           </>
         )}
       </AnimatePresence>
-    </Box>
+    </React.Fragment>
   );
 };

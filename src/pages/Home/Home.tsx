@@ -1,4 +1,4 @@
-import { Box, CardMedia, Typography, useTheme } from "@mui/material";
+import { Box, Button, CardMedia, Typography, useTheme } from "@mui/material";
 import React from "react";
 
 export const Home = () => {
@@ -9,7 +9,7 @@ export const Home = () => {
         <Box sx={{ position: "relative" }}>
           <CardMedia
             component="img"
-            src="https://dnqbinxknzxifcrzvscy.supabase.co/storage/v1/object/public/argenta/home/image/hero_2026.jpg"
+            src="https://dnqbinxknzxifcrzvscy.supabase.co/storage/v1/object/public/argenta/home/image/hero.jpg"
             alt="hero"
             loading="lazy"
             sx={{ width: "100%", height: "100svh" }}
@@ -18,6 +18,8 @@ export const Home = () => {
             sx={{
               display: "flex",
               flexDirection: "column",
+              justifyContent: "flex-start",
+              alignItems: "flex-start",
               gap: 3,
               position: "absolute",
               bottom: { xs: 25, md: 60 },
@@ -43,6 +45,10 @@ export const Home = () => {
             >
               Designed for wherever life takes you.
             </Typography>
+
+            <Button sx={{backgroundColor: theme.palette.brand?.light, color: theme.palette.common.black, borderRadius: "100vmax !important"}}>
+              Shop
+            </Button>
           </Box>
         </Box>
       </Box>

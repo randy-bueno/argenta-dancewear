@@ -160,7 +160,7 @@ export const Theme = createTheme({
 
   palette: {
     brand: {
-      light: "rgba(255, 255, 255, 0.80)",
+      light: "rgba(255, 255, 255, 0.90)",
       main: "#a1a4a714",
     },
 

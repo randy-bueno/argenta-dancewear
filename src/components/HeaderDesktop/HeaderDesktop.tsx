@@ -1,7 +1,7 @@
 import type { IMenuItems } from "../../interfaces/Menu";
 import type { Menu } from "../../interfaces/Shopify";
 import { Box, Link, Toolbar, Typography, useTheme } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowRight, Bag, Logo, Search, User } from "../../icons";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
@@ -92,12 +92,27 @@ export const HeaderDesktop = ({
   activeItems,
   direction,
 }: HeaderDesktopProps) => {
-
   const theme = useTheme();
+  const location = useLocation();
+  const pathDark = ["/"];
   const maxWidth = 1200;
   const isOpen = activeMenu && activeIndex !== null && activeItems.length > 0;
-  const themeColor = isOpen ? theme.palette.common.black : theme.palette.common.white;
 
+  const themeColor = pathDark.includes(location.pathname)
+    ? theme.palette.common.white
+    : theme.palette.common.black;
+
+  const themeMenuBgColor = pathDark.includes(location.pathname)
+    ? "#262627"
+    : "#ffffff";
+
+  const themeBackdrop = pathDark.includes(location.pathname)
+    ? "rgba(0, 0, 0, 0.5)"
+    : "rgba(255, 255, 255, 0.5)";
+
+  const themeNavBgColor = pathDark.includes(location.pathname)
+    ? "transparent"
+    : "rgba(255, 255, 255, 0.9)";
   return (
     <Box
       component="nav"
@@ -108,8 +123,8 @@ export const HeaderDesktop = ({
         left: 0,
         display: { xs: "none", md: "flex" },
         justifyContent: "center",
+        backgroundColor: "transparent !important",
         alignItems: "center",
-        height: 65,
         zIndex: theme.zIndex.appBar,
       }}
     >
@@ -117,8 +132,12 @@ export const HeaderDesktop = ({
         sx={{
           display: { xs: "none", md: "flex" },
           justifyContent: "center",
-          backgroundColor: "transparent !important",
+          backgroundColor: `${themeNavBgColor} !important`,
+          backdropFilter: pathDark.includes(location.pathname)
+            ? null
+            : "saturate(180%) blur(8px)",
           width: "100%",
+          height: 65,
           zIndex: theme.zIndex.appBar,
         }}
       >
@@ -132,10 +151,7 @@ export const HeaderDesktop = ({
         >
           <Box sx={{ flex: 1, maxWidth: 120 }}>
             <Link component={RouterLink} to="/">
-              <Logo
-                sx={{ width: 50, height: 50 }}
-                htmlColor={themeColor}
-              />
+              <Logo sx={{ width: 50, height: 50 }} htmlColor={themeColor} />
             </Link>
           </Box>
 
@@ -171,9 +187,7 @@ export const HeaderDesktop = ({
                       alignItems: "center",
                       height: 35,
                       textDecoration: "none",
-                      color: isOpen
-                        ? theme.palette.common.black
-                        : theme.palette.common.white,
+                      color: themeColor,
                       fontSize: 13,
                       fontWeight: 500,
                       textTransform: "uppercase",
@@ -232,15 +246,9 @@ export const HeaderDesktop = ({
               height: 50,
             }}
           >
-            <Search
-              htmlColor={themeColor}
-            />
-            <User
-              htmlColor={themeColor}
-            />
-            <Bag
-              htmlColor={themeColor}
-            />
+            <Search htmlColor={themeColor} />
+            <User htmlColor={themeColor} />
+            <Bag htmlColor={themeColor} />
           </Box>
         </Box>
       </Toolbar>
@@ -248,221 +256,249 @@ export const HeaderDesktop = ({
       <AnimatePresence mode="sync">
         {isOpen && (
           <MotionBox
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            key="backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onMouseMove={(e) => {
+              if (e.target === e.currentTarget) {
+                closeMenu();
+              }
+            }}
             transition={{
-              height: {
-                duration: 0.4,
-                ease: [0.22, 1, 0.36, 1],
+              opacity: {
+                ease: "easeInOut",
               },
-              opacity: { duration: 0.3, ease: "easeOut" },
             }}
             sx={{
+              width: "100%",
+              height: "100svh",
               position: "absolute",
               top: 0,
-              left: 0,
-              right: 0,
-              zIndex: 10,
-              overflow: "hidden",
+              backgroundColor: themeBackdrop,
+              backdropFilter: "saturate(180%) blur(15px)",
             }}
           >
-            <Box
+            <MotionBox
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{
+                height: {
+                  duration: 0.4,
+                  ease: [0.22, 1, 0.36, 1],
+                },
+                opacity: { duration: 0.3, ease: "easeOut" },
+              }}
               sx={{
-                position: "relative",
-                width: "100%",
-                height: 564,
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                zIndex: 10,
                 overflow: "hidden",
-                backgroundColor: "rgba(255, 255, 255, 0.9)",
-                backdropFilter: "saturate(180%) blur(12px)",
-                boxShadow: `inset 0 1px 0 0 ${theme.palette.customColor?.dark}`,
               }}
             >
               <Box
                 sx={{
-                  position: "absolute",
-                  inset: 0,
+                  position: "relative",
+                  width: "100%",
+                  height: 590,
                   overflow: "hidden",
+                  backgroundColor: themeMenuBgColor,
                 }}
               >
-                <AnimatePresence
-                  initial={false}
-                  custom={direction}
-                  mode="popLayout"
+                <Box
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    overflow: "hidden",
+                  }}
                 >
-                  <MotionBox
-                    key={activeIndex}
+                  <AnimatePresence
+                    initial={false}
                     custom={direction}
-                    variants={pageVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    sx={{
-                      display: "flex",
-                      justifyContent: "center",
-                      position: "absolute",
-                      inset: 0,
-                      paddingBlock: 5,
-                      top: 64,
-                    }}
+                    mode="popLayout"
                   >
                     <MotionBox
+                      key={activeIndex}
                       custom={direction}
-                      variants={columnsContainer}
-                      initial="hidden"
-                      animate="visible"
+                      variants={pageVariants}
+                      initial="enter"
+                      animate="center"
+                      exit="exit"
                       sx={{
-                        width: "100%",
-                        height: "100%",
-                        maxWidth: maxWidth,
                         display: "flex",
                         justifyContent: "center",
-                        marginInline: 3,
+                        position: "absolute",
+                        inset: 0,
+                        top: 90,
                       }}
                     >
-                      {activeItems.map((group) => {
-                        const titleItem = group.items[0];
-                        if (!titleItem) return null;
-                        return (
-                          <MotionBox
-                            key={group.id}
-                            custom={direction}
-                            variants={columnVariants}
+                      <MotionBox
+                        custom={direction}
+                        variants={columnsContainer}
+                        initial="hidden"
+                        animate="visible"
+                        sx={{
+                          width: "100%",
+                          height: "100%",
+                          maxWidth: maxWidth,
+                          display: "flex",
+                          justifyContent: "center",
+                          marginInline: 3,
+                        }}
+                      >
+                        {activeItems.map((group) => {
+                          const titleItem = group.items[0];
+                          if (!titleItem) return null;
+                          return (
+                            <MotionBox
+                              key={group.id}
+                              custom={direction}
+                              variants={columnVariants}
+                              sx={{
+                                minWidth: 0,
+                                flex: 1,
+                                display: "flex",
+                                justifyContent: "space-between",
+                              }}
+                            >
+                              <Box>
+                                <Link
+                                  component={RouterLink}
+                                  to={`/collections/${titleItem.resource?.handle ?? "#"}`}
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                    mb: 4,
+                                    color: themeColor,
+                                    textTransform: "uppercase",
+                                    textDecoration: "none",
+                                    fontSize: 15,
+                                    fontWeight: 600,
+                                    transition: "opacity 0.15s ease",
+                                    "&:hover": {
+                                      opacity: 0.6,
+                                    },
+                                  }}
+                                >
+                                  {titleItem.title}
+                                  <ArrowRight
+                                    sx={{ width: 13, height: 13, opacity: 0.8 }}
+                                    htmlColor={themeColor}
+                                  />
+                                </Link>
+
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    gap: 3,
+                                  }}
+                                >
+                                  {group.items.slice(1).map((item) => (
+                                    <Link
+                                      key={item.id}
+                                      component={RouterLink}
+                                      to={`/collections/${item.resource?.handle ?? "#"}`}
+                                      sx={{
+                                        position: "relative",
+                                        color: themeColor,
+                                        fontSize: 14,
+                                        opacity: 0.8,
+                                        fontWeight: 400,
+                                        lineHeight: 1.2,
+                                        textDecoration: "none",
+                                        transition: "opacity 0.2s ease",
+                                        "&:hover": {
+                                          opacity: 0.6,
+                                        },
+                                      }}
+                                    >
+                                      {item.title}
+                                    </Link>
+                                  ))}
+                                </Box>
+                              </Box>
+                            </MotionBox>
+                          );
+                        })}
+
+                        <MotionBox
+                          sx={{
+                            display: activeMenu.image?.img ? "flex" : "none",
+                            position: "relative",
+                            width: 350,
+                            height: 468,
+                          }}
+                        >
+                          <img
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              borderRadius: 15,
+                            }}
+                            loading="lazy"
+                            src={activeMenu.image?.img}
+                            alt="dd"
+                          />
+                          <Box
                             sx={{
-                              minWidth: 0,
-                              flex: 1,
                               display: "flex",
-                              justifyContent: "space-between",
+                              flexDirection: "column",
+                              alignItems: "flex-start",
+                              gap: 2,
+                              position: "absolute",
+                              bottom: 20,
+                              left: 20,
                             }}
                           >
                             <Box>
-                              <Link
-                                component={RouterLink}
-                                to={`/collections/${titleItem.resource?.handle ?? "#"}`}
+                              <Typography
                                 sx={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  gap: 1,
-                                  mb: 4,
-                                  color: "black",
-                                  textTransform: "uppercase",
-                                  textDecoration: "none",
-                                  fontSize: 13,
-                                  fontWeight: 600,
-                                  transition: "opacity 0.15s ease",
-                                  "&:hover": {
-                                    opacity: 0.6,
-                                  },
+                                  color: theme.palette.common.white,
+                                  fontSize: 20,
                                 }}
                               >
-                                {titleItem.title}
-                                <ArrowRight sx={{ width: 13, height: 13 }} />
-                              </Link>
-
-                              <Box
+                                {activeMenu.image?.title}
+                              </Typography>
+                              <Typography
                                 sx={{
-                                  display: "flex",
-                                  flexDirection: "column",
-                                  gap: 3,
+                                  color: theme.palette.customColor?.dark,
+                                  fontSize: 12,
+                                  fontWeight: 300,
+                                  maxWidth: 200,
                                 }}
                               >
-                                {group.items.slice(1).map((item) => (
-                                  <Link
-                                    key={item.id}
-                                    component={RouterLink}
-                                    to={`/collections/${item.resource?.handle ?? "#"}`}
-                                    sx={{
-                                      position: "relative",
-                                      color: "#252525",
-                                      fontSize: 14,
-                                      fontWeight: 400,
-                                      lineHeight: 1.2,
-                                      textDecoration: "none",
-                                      transition: "opacity 0.15s ease",
-                                      "&:hover": {
-                                        opacity: 0.6,
-                                      },
-                                    }}
-                                  >
-                                    {item.title}
-                                  </Link>
-                                ))}
-                              </Box>
+                                {activeMenu.image?.description}
+                              </Typography>
                             </Box>
-                          </MotionBox>
-                        );
-                      })}
-
-                      <MotionBox
-                        sx={{
-                          display: activeMenu.image?.img ? "flex" : "none",
-                          position: "relative",
-                        }}
-                      >
-                        <img
-                          style={{
-                            width: 350,
-                            height: 468,
-                            borderRadius: 15,
-                          }}
-                          loading="lazy"
-                          src={activeMenu.image?.img}
-                          alt="dd"
-                        />
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "flex-start",
-                            gap: 2,
-                            position: "absolute",
-                            bottom: 20,
-                            left: 20,
-                          }}
-                        >
-                          <Box>
-                            <Typography
+                            <Link
+                              component={RouterLink}
+                              variant="button"
+                              to=""
                               sx={{
-                                color: theme.palette.common.white,
-                                fontSize: 20,
-                              }}
-                            >
-                              {activeMenu.image?.title}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                color: theme.palette.customColor?.dark,
                                 fontSize: 12,
-                                fontWeight: 300,
-                                maxWidth: 200,
+                                padding: "8px 10px",
+                                fontWeight: 400,
+                                textDecoration: "none",
+                                boxShadow: `0px 0px 0px 1px ${theme.palette.common.white}`,
+                                borderRadius: 1,
+                                color: theme.palette.common.white,
                               }}
                             >
-                              {activeMenu.image?.description}
-                            </Typography>
+                              {activeMenu.image?.label}
+                            </Link>
                           </Box>
-                          <Link
-                            component={RouterLink}
-                            variant="button"
-                            to=""
-                            sx={{
-                              fontSize: 12,
-                              padding: "8px 10px",
-                              fontWeight: 400,
-                              textDecoration: "none",
-                              boxShadow: `0px 0px 0px 1px ${theme.palette.common.white}`,
-                              borderRadius: 1,
-                              color: theme.palette.common.white,
-                            }}
-                          >
-                            {activeMenu.image?.label}
-                          </Link>
-                        </Box>
+                        </MotionBox>
                       </MotionBox>
                     </MotionBox>
-                  </MotionBox>
-                </AnimatePresence>
+                  </AnimatePresence>
+                </Box>
               </Box>
-            </Box>
+            </MotionBox>
           </MotionBox>
         )}
       </AnimatePresence>

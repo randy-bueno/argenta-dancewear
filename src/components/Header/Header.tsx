@@ -41,7 +41,8 @@ export const Header = () => {
 
   return (
     <React.Fragment>
-      <HeaderMobile
+      <HeaderDesktop
+        direction={direction}
         activeIndex={activeIndex}
         activeItems={activeItems}
         activeMenu={activeMenu}
@@ -49,10 +50,7 @@ export const Header = () => {
         menuItems={menuItems}
         openMenu={openMenu}
       />
-
-      <HeaderDesktop
-        direction={direction}
-        activeIndex={activeIndex}
+      <HeaderMobile
         activeItems={activeItems}
         activeMenu={activeMenu}
         closeMenu={closeMenu}

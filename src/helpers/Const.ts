@@ -7,7 +7,7 @@ import type { IMenuItems } from "../interfaces/Menu";
 export const menuItems: IMenuItems[] = [
   {
     label: "Home",
-    key: "home",
+    key: "/",
     color: "white",
     items: false,
   },
