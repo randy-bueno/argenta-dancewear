@@ -26,7 +26,7 @@ export const Home = () => {
           >
             <Typography
               sx={{
-                fontSize: { xs: 40, sm: 50, md: 60, lg: 70 },
+                fontSize: { xs: 35 , sm: 50, md: 60, lg: 70 },
                 fontWeight: 700,
                 lineHeight: 1,
                 textTransform: "uppercase",

@@ -86,7 +86,8 @@ export const HeaderMobile = ({
     setOpenMenuMobile(!openMenuMobile);
   };
 
-  const isOpen = activeMenu && activeIndex !== null && activeItems.length > 0;
+  const isOpen = !activeMenu && activeIndex !== null && activeItems.length > 0;
+  
   const themeColor = isOpen
     ? theme.palette.common.black
     : theme.palette.common.white;
@@ -296,7 +297,7 @@ export const HeaderMobile = ({
                             }}
                           >
                             {group.items[0].title}
-                            <ArrowRight sx={{ width: 15, height: 15 }} />
+                            <ArrowRight sx={{ width: 16, height: 16 }} />
                           </ButtonBase>
 
                           <Box
