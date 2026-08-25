@@ -8,7 +8,7 @@ export const Home = () => {
   return (
     <React.Fragment>
       <Hero
-        image="https://dnqbinxknzxifcrzvscy.supabase.co/storage/v1/object/public/argenta/home/image/hero-test.jpg"
+        image="https://dnqbinxknzxifcrzvscy.supabase.co/storage/v1/object/public/argenta/home/image/hero.jpg"
         title="Made to Move"
         subtitle="Designed for wherever life takes you."
         label="Discover Argenta"
