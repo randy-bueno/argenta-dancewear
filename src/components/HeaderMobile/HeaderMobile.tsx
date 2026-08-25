@@ -103,9 +103,11 @@ export const HeaderMobile = ({
       <Box
         component="nav"
         sx={{
-          display: { xs: "flex", md: "none" },
-          position: "sticky !important",
+          position: "absolute",
+          width: "100%",
           top: 0,
+          left: 0,
+          display: { xs: "flex", md: "none" },
           backgroundColor: themeNavBgColor,
           backdropFilter: pathDark.includes(location.pathname)
             ? null
@@ -219,7 +221,11 @@ export const HeaderMobile = ({
                     </Typography>
                   )}
                 </IconButton>
-                <IconButton size="small" onClick={onMenuMobile} sx={{borderRadius: "100vmax"}}>
+                <IconButton
+                  size="small"
+                  onClick={onMenuMobile}
+                  sx={{ borderRadius: "100vmax" }}
+                >
                   <Close htmlColor={themeColor} />
                 </IconButton>
               </Box>

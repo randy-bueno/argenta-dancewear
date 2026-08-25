@@ -118,7 +118,8 @@ export const HeaderDesktop = ({
       component="nav"
       onMouseLeave={closeMenu}
       sx={{
-        position: "sticky !important",
+        position: "absolute",
+        width: "100%",
         top: 0,
         left: 0,
         display: { xs: "none", md: "flex" },
