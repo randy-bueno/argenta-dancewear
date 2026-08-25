@@ -219,7 +219,7 @@ export const HeaderMobile = ({
                     </Typography>
                   )}
                 </IconButton>
-                <IconButton size="small" onClick={onMenuMobile}>
+                <IconButton size="small" onClick={onMenuMobile} sx={{borderRadius: "100vmax"}}>
                   <Close htmlColor={themeColor} />
                 </IconButton>
               </Box>

@@ -73,7 +73,6 @@ export const Theme = createTheme({
       defaultProps: {
         style: {
           borderRadius: "8px",
-          fontWeight: 700,
           textTransform: "capitalize",
         },
       },
