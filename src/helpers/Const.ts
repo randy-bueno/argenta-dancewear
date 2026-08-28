@@ -78,3 +78,36 @@ export const menuItems: IMenuItems[] = [
     items: false,
   },
 ];
+
+export const cards = [
+  {
+    id: 1,
+    image:
+      "https://www.apple.com/v/apple-watch-ultra-3/b/images/overview/highlights/highlights_satellite__ftgl6qyfpkia_large.jpg",
+    alt: "Item 1",
+  },
+  {
+    id: 2,
+    image:
+      "https://www.apple.com/v/apple-watch-ultra-3/b/images/overview/highlights/highlights_running_endframe__2zvbvddxn0ie_large.jpg",
+    alt: "Item 2",
+  },
+  {
+    id: 3,
+    image:
+      "https://www.apple.com/v/apple-watch-ultra-3/b/images/overview/highlights/highlights_display__bnt03ajxbbw2_large.jpg",
+    alt: "Item 3",
+  },
+  {
+    id: 4,
+    image:
+      "https://www.apple.com/v/apple-watch-ultra-3/b/images/overview/highlights/highlights_health__e7pfz5oyade2_large.jpg",
+    alt: "Item 4",
+  },
+  {
+    id: 5,
+    image:
+      "https://www.apple.com/v/apple-watch-ultra-3/b/images/overview/highlights/highlights_sleep_score__dl1y2j6kkouq_large.jpg",
+    alt: "Item 5",
+  },
+];

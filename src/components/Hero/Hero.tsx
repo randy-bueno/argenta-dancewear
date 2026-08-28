@@ -67,7 +67,7 @@ export const Hero = ({ image, title, subtitle, to, label }: HeroProps) => {
             </Typography>
             <Typography
               sx={{
-                fontSize: { xs: 14, sm: 16, md: 18, lg: 20 },
+                fontSize: { xs: 14, sm: 16, md: 18, lg: 24 },
                 color: theme.palette.common.white,
                 textAlign: { xs: "center", md: "left" },
               }}
